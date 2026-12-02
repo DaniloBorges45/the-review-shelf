@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Review Shelf — descubra livros, leia sinopses e compartilhe avaliações.">
+    <title>The Review Shelf</title>
+
+    <!-- Fontes Google & Ícones FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!-- Folha de estilo do site -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR DE NAVEGAÇÃO -->
+    <header class="topbar">
+        <button class="icon-button" id="homeButton" title="Página inicial" aria-label="Página Inicial">
+            <i class="fa-solid fa-house"></i>
+        </button>
+
+        <a class="brand" href="#" id="brandHome">
+            The <span>Review Shelf</span>
+        </a>
+
+        <nav class="top-actions">
+
+            <button class="text-button" id="loginTopButton">
+                Entrar
+            </button>
+
+            <button class="account-button" id="registerTopButton">
+                <i class="fa-solid fa-circle-user"></i> Criar conta
+            </button>
+
+            <button class="account-button hidden" id="accountTopButton">
+                <i class="fa-solid fa-user"></i> Minha conta
+            </button>
+
+            <button class="text-button hidden" id="logoutTopButton">
+                <i class="fa-solid fa-right-from-bracket"></i> Sair
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PÁGINA 1: VITRINE DE LIVROS -->
+        <section id="homePage" class="page active">
+            <div class="section-heading">
+                <div class="heading-title">
+                    <span class="book-stack"><i class="fa-solid fa-book-bookmark"></i></span>
+                    <h1>Destaques da Semana</h1>
+                </div>
+
+                <!-- FILTROS -->
+                <div class="filters">
+                    <button class="filter active" data-filter="Todos">Todos</button>
+                    <button class="filter" data-filter="Fantasia">Fantasia</button>
+                    <button class="filter" data-filter="Mistério">Mistério</button>
+                    <button class="filter" data-filter="Terror">Terror</button>
+                </div>
+            </div>
+
+            <p class="intro">
+                Encontre sua próxima leitura e descubra o que outros leitores estão achando.
+            </p>
+
+            <!-- LIVROS INSERIDOS VIA JS -->
+            <div id="bookGrid" class="book-grid"></div>
+
+            <p id="emptyState" class="empty-state hidden">
+                Nenhum livro encontrado nesta categoria.
+            </p>
+        </section>
+
+
+        <!-- PÁGINA 2: DETALHES E SINOPSE -->
+        <section id="detailPage" class="page">
+            <button class="back-button" id="backToShelf">
+                <i class="fa-solid fa-arrow-left"></i> Voltar aos livros
+            </button>
+
+            <div class="detail-layout">
+                <aside class="detail-book">
+                    <div id="detailCover" class="book-cover large-cover"></div>
+                    <h2 id="detailBookTitle"></h2>
+                    <p id="detailAuthor" class="muted"></p>
+
+                    <div class="rating-summary">
+                        <strong id="detailAverage">—</strong>
+                        <span id="detailStars" class="stars"></span>
+                        <span id="detailCount" class="muted"></span>
+                    </div>
+
+                    <button class="primary-button full-width" id="openReviews">
+                        Ver avaliações
+                    </button>
+                </aside>
+
+                <article class="synopsis-panel">
+                    <h1>Sinopse</h1>
+                    <p id="detailSynopsis"></p>
+
+                    <div class="reader-review">
+                        <div class="avatar">GA</div>
+                        <div>
+                            <strong>Gabriel Alves</strong>
+                            <p>Uma leitura que vale a pena conhecer. Confira as avaliações da comunidade!</p>
+                        </div>
+                    </div>
+
+                    <button class="outline-button" id="writeReview">
+                        Escrever uma avaliação
+                    </button>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- PÁGINA MINHA CONTA -->
+        <section id="profilePage" class="page">
+
+            <div class="container">
+
+                <div class="section-header">
+                    <h2>Minha conta</h2>
+                    <p>Gerencie suas informações pessoais.</p>
+                </div>
+
+                <div class="profile-card">
+
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <h3 id="profileName">Nome do usuário</h3>
+                        <p id="profileEmail">email@exemplo.com</p>
+
+                        <div class="profile-edit">
+                            <label for="editProfileName">Alterar nome:</label>
+                            <input
+                                type="text"
+                                id="editProfileName"
+                                placeholder="Digite seu novo nome"
+                            />
+
+                            <button type="button" id="saveProfileName">
+                                Salvar alterações
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PÁGINA 3: AUTENTICAÇÃO (LOGIN, CADASTRO, RECUPERAÇÃO DE SENHA) -->
+        <section id="authPage" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    
+                    <div class="auth-brand-header">
+                        <div class="logo-wrapper">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <h1>Bem-vindo de volta!</h1>
+                        <p>Acesse seu acervo e avaliações de livros</p>
+                    </div>
+
+                    <!-- FORMULÁRIO DE LOGIN -->
+                    <form id="form-login" class="auth-form">
+                        <h2>Acessar Conta</h2>
+                        
+                        <div class="input-group">
+                            <label for="login-email">E-mail Acadêmico</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope input-icon"></i>
+                                <input type="email" id="login-email" placeholder="seu.email@biblioteca.com" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="login-password">Senha</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="login-password" placeholder="••••••••" required>
+                                <i class="fa-regular fa-eye toggle-password" onclick="togglePassword('login-password', this)"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="#" id="link-forgot-password">Esqueceu sua senha?</a>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width">
+                            <span>Entrar</span>
+                            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        </button>
+
+                        <p class="switch-form">
+                            Não tem uma conta? <a href="#" id="link-register">Cadastre-se</a>
+                        </p>
+                    </form>
+
+                    <!-- FORMULÁRIO DE CADASTRO -->
+                    <form id="form-register" class="auth-form hidden">
+                        <h2>Criar Nova Conta</h2>
+
+                        <div class="input-group">
+                            <label for="reg-name">Nome Completo</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user input-icon"></i>
+                                <input type="text" id="reg-name" placeholder="Seu nome completo" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-email">E-mail Acadêmico</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope input-icon"></i>
+                                <input type="email" id="reg-email" placeholder="seu.email@biblioteca.com" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-password">Senha</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-confirm-password">Confirmar Senha</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-shield-halved input-icon"></i>
+                                <input type="password" id="reg-confirm-password" placeholder="Repita a senha" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width">
+                            <span>Cadastrar</span>
+                            <i class="fa-solid fa-user-plus"></i>
+                        </button>
+
+                        <p class="switch-form">
+                            Já possui conta? <a href="#" class="link-back-login">Fazer Login</a>
+                        </p>
+                    </form>
+
+                    <!-- FORMULÁRIO DE RECUPERAÇÃO -->
+                    <form id="form-forgot" class="auth-form hidden">
+                        <h2>Recuperar Senha</h2>
+                        <p class="form-instruction">
+                            Digite seu e-mail para receber as instruções de redefinição.
+                        </p>
+
+                        <div class="input-group">
+                            <label for="forgot-email">E-mail Cadastrado</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope input-icon"></i>
+                                <input type="email" id="forgot-email" placeholder="seu.email@biblioteca.com" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width">
+                            <span>Enviar Instruções</span>
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </button>
+
+                        <p class="switch-form">
+                            Lembrou a senha? <a href="#" class="link-back-login">Voltar ao Login</a>
+                        </p>
+                    </form>
+
+                    <!-- FORMULÁRIO DE REDEFINIÇÃO DE SENHA -->
+                    <form id="form-update-password" class="auth-form hidden">
+                        <h2>Definir Nova Senha</h2>
+
+                        <p class="form-instruction">
+                            Digite sua nova senha para recuperar o acesso à sua conta.
+                        </p>
+
+                        <div class="input-group">
+                            <label for="new-password">Nova Senha</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input
+                                    type="password"
+                                    id="new-password"
+                                    placeholder="Digite sua nova senha"
+                                    minlength="6"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="confirm-new-password">Confirmar Nova Senha</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-shield-halved input-icon"></i>
+                                <input
+                                    type="password"
+                                    id="confirm-new-password"
+                                    placeholder="Repita sua nova senha"
+                                    minlength="6"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width">
+                            <span>Salvar Nova Senha</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JANELA MODAL DE AVALIAÇÕES -->
+    <div id="reviewsModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close="true"></div>
+
+        <section class="reviews-dialog">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">OPINIÕES DA COMUNIDADE</p>
+                    <h2 id="reviewsTitle">Avaliações</h2>
+                </div>
+                <button class="close-button" id="closeReviews" aria-label="Fechar avaliações">×</button>
+            </div>
+
+            <div id="reviewsList" class="reviews-list"></div>
+
+            <form id="reviewForm" class="review-form">
+                <h3>Deixe sua avaliação</h3>
+
+                <label for="reviewName">Seu nome</label>
+                <input id="reviewName" type="text" maxlength="50" placeholder="Como gostaria de aparecer?" required>
+
+                <label>Sua nota</label>
+                <div id="ratingPicker" class="rating-picker">
+                    <button type="button" data-rating="1">☆</button>
+                    <button type="button" data-rating="2">☆</button>
+                    <button type="button" data-rating="3">☆</button>
+                    <button type="button" data-rating="4">☆</button>
+                    <button type="button" data-rating="5">☆</button>
+                </div>
+
+                <label for="reviewText">Comentário</label>
+                <textarea id="reviewText" rows="3" maxlength="500" placeholder="Conte o que achou do livro..." required></textarea>
+
+                <button class="primary-button full-width" type="submit">
+                    Publicar avaliação
+                </button>
+
+            </form>
+        </section>
+    </div>
+
+    <!-- MENSAGENS E ALERTAS DO SISTEMA -->
+    <div id="notice" class="notice hidden" role="status"></div>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        The Review Shelf <span>•</span> Um espaço para leitores
+    </footer>
+
+    <!-- JAVASCRIPT DO SISTEMA INTEGRADO -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
